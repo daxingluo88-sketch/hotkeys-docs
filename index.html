@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotkeys - 使用帮助</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* 翻译栏 */
+        .translate-bar {
+            background: #1a1a2e;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .translate-bar .lang-label {
+            color: #8892a0;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        /* Google 翻译组件会在这里渲染 */
+        .translate-bar .goog-te-combo {
+            font-size: 13px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #233554;
+            background: #16213e;
+            color: #eaeaea;
+        }
+
+        /* 隐藏 Google 翻译顶部浮栏 */
+        .skiptranslate iframe { display: none !important; }
+        body { top: 0 !important; }
+
+        /* 头部 */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #b0b8c4;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e94560;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f3460;
+            margin: 20px 0 10px;
+        }
+
+        .card p, .card li {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 6px 0 6px 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 8px;
+            background: #e94560;
+            border-radius: 2px;
+        }
+
+        /* 快捷键表格 */
+        .shortcut-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .shortcut-table th {
+            background: #1a1a2e;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .shortcut-table th:first-child { border-radius: 6px 0 0 0; }
+        .shortcut-table th:last-child { border-radius: 0 6px 0 0; }
+
+        .shortcut-table td {
+            padding: 10px 14px;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+
+        .shortcut-table tr:last-child td { border-bottom: none; }
+
+        .shortcut-table tr:hover td {
+            background: #f8f9fb;
+        }
+
+        .cat-label {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .cat-nav { background: #3498db; }
+        .cat-pos { background: #9b59b6; }
+        .cat-act { background: #e94560; }
+        .cat-win { background: #e67e22; }
+        .cat-view { background: #1abc9c; }
+        .cat-access { background: #0f3460; }
+
+        /* 步骤卡片 */
+        .steps {
+            counter-reset: step;
+            padding: 0;
+            list-style: none;
+        }
+
+        .steps li {
+            counter-increment: step;
+            padding: 12px 0 12px 48px;
+            position: relative;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 32px;
+            height: 32px;
+            background: #e94560;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 32px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 16px 0;
+        }
+
+        .faq-item:last-child { border-bottom: none; }
+
+        .faq-q {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .faq-a {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 24px; }
+            .card { padding: 20px; }
+            .container { padding: 20px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 翻译栏 -->
+<div class="translate-bar">
+    <span class="lang-label">Language / 语言:</span>
+    <div id="google_translate_element"></div>
+</div>
+
+<!-- 头部 -->
+<div class="hero">
+    <div class="hero-icon">&#9000;</div>
+    <h1>Hotkeys</h1>
+    <p>键盘快捷键驱动的标签与窗口管理工具<br>让你的浏览器操控效率提升数倍</p>
+</div>
+
+<div class="container">
+
+    <!-- 简介 -->
+    <div class="card">
+        <h2>简介</h2>
+        <p>Hotkeys 是一款零权限的 Chrome 浏览器扩展，通过自定义键盘快捷键，让你无需鼠标即可高效管理标签页和窗口。</p>
+        <ul>
+            <li>支持 36 个快捷键命令，覆盖标签导航、位置调整、批量操作、窗口管理、页面缩放和快速访问</li>
+            <li>零额外权限，安装即用，无需授予任何敏感权限</li>
+            <li>固定标签保护 — 批量关闭操作不会误关已固定的标签</li>
+            <li>深色科技风 Popup 面板，随时查看已设置的快捷键</li>
+        </ul>
+    </div>
+
+    <!-- 如何设置 -->
+    <div class="card">
+        <h2>如何设置快捷键</h2>
+        <ol class="steps">
+            <li>点击工具栏上的 Hotkeys 图标，打开 Popup 面板</li>
+            <li>点击红色的「设置快捷键」按钮</li>
+            <li>在打开的 Chrome 快捷键设置页面中，找到 Hotkeys 扩展</li>
+            <li>点击任意命令旁边的输入框，按下你想设置的组合键</li>
+            <li>设置完成后，回到任意网页即可使用快捷键</li>
+        </ol>
+    </div>
+
+    <!-- 快捷键列表 -->
+    <div class="card">
+        <h2>快捷键列表</h2>
+
+        <h3>标签导航</h3>
+        <table class="shortcut-table">
+            <thead><tr><th>命令</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>选择上一个标签</td><td>切换到左侧相邻标签，到头后环绕到最后一个</td></tr>
+                <tr><td>选择下一个标签</td><td>切换到右侧相邻标签，到头后环绕到第一个</td></tr>
+                <tr><td>切换到上一个活动标签</td><td>在最近使用过的两个标签之间快速切换</td></tr>
+                <tr><td>后退</td><td>在当前标签的浏览历史中后退一页</td></tr>
+                <tr><td>前进</td><td>在当前标签的浏览历史中前进一页</td></tr>
+            </tbody>
+        </table>
+
+        <h3>标签位置</h3>
+        <table class="shortcut-table">
+            <thead><tr><th>命令</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>向左移动标签</td><td>将当前标签向左移动一个位置</td></tr>
+                <tr><td>向右移动标签</td><td>将当前标签向右移动一个位置</td></tr>
+                <tr><td>移动到首位</td><td>将当前标签移动到标签栏最左侧</td></tr>
+                <tr><td>移动到末位</td><td>将当前标签移动到标签栏最右侧</td></tr>
+            </tbody>
+        </table>
+
+        <h3>标签操作</h3>
+        <table class="shortcut-table">
+            <thead><tr><th>命令</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>新建标签</td><td>打开一个新的空白标签</td></tr>
+                <tr><td>关闭标签</td><td>关闭当前标签</td></tr>
+                <tr><td>关闭右侧所有标签</td><td>关闭当前标签右侧的所有标签（固定标签除外）</td></tr>
+                <tr><td>关闭左侧所有标签</td><td>关闭当前标签左侧的所有标签（固定标签除外）</td></tr>
+                <tr><td>关闭其他标签</td><td>关闭除当前标签外的所有标签（固定标签除外）</td></tr>
+                <tr><td>重新加载</td><td>刷新当前标签页面</td></tr>
+                <tr><td>复制标签</td><td>复制当前标签到新标签</td></tr>
+                <tr><td>固定或取消固定</td><td>将当前标签固定到标签栏左侧，或取消固定</td></tr>
+                <tr><td>静音或取消静音</td><td>切换当前标签的静音状态</td></tr>
+                <tr><td>释放内存</td><td>丢弃当前标签以释放系统内存（标签保持可见，点击恢复）</td></tr>
+            </tbody>
+        </table>
+
+        <h3>窗口操作</h3>
+        <table class="shortcut-table">
+            <thead><tr><th>命令</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>新建窗口</td><td>打开一个新的浏览器窗口</td></tr>
+                <tr><td>新建无痕窗口</td><td>打开一个无痕浏览窗口</td></tr>
+                <tr><td>移到新窗口并最大化</td><td>将当前标签拆分到新窗口并最大化</td></tr>
+                <tr><td>当前页面在无痕窗口打开</td><td>用无痕窗口打开当前页面的网址</td></tr>
+                <tr><td>移到下一个窗口</td><td>将当前标签移动到下一个浏览器窗口</td></tr>
+            </tbody>
+        </table>
+
+        <h3>页面视图</h3>
+        <table class="shortcut-table">
+            <thead><tr><th>命令</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>放大</td><td>增大页面缩放比例</td></tr>
+                <tr><td>缩小</td><td>减小页面缩放比例（最小 30%）</td></tr>
+                <tr><td>重置缩放</td><td>恢复页面默认缩放比例</td></tr>
+                <tr><td>全屏切换</td><td>在全屏和正常模式之间切换</td></tr>
+            </tbody>
+        </table>
+
+        <h3>快速访问</h3>
+        <table class="shortcut-table">
+            <thead><tr><th>命令</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>打开扩展页面</td><td>快捷打开 chrome://extensions</td></tr>
+                <tr><td>打开快捷键设置</td><td>快捷打开 chrome://extensions/shortcuts</td></tr>
+                <tr><td>打开下载页面</td><td>快捷打开 chrome://downloads</td></tr>
+                <tr><td>打开设置页面</td><td>快捷打开 chrome://settings</td></tr>
+                <tr><td>打开历史记录</td><td>快捷打开 chrome://history</td></tr>
+                <tr><td>打开书签管理</td><td>快捷打开 chrome://bookmarks</td></tr>
+                <tr><td>打开帮助中心</td><td>快捷打开 chrome://help</td></tr>
+                <tr><td>打开实验性功能</td><td>快捷打开 chrome://flags</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FAQ -->
+    <div class="card">
+        <h2>常见问题</h2>
+
+        <div class="faq-item">
+            <div class="faq-q">快捷键不生效怎么办？</div>
+            <div class="faq-a">请先确认已在 chrome://extensions/shortcuts 中为对应命令设置了快捷键。部分快捷键可能与 Chrome 或其他扩展冲突，尝试更换组合键。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">为什么关闭右侧/左侧/其他标签时，固定标签没有被关闭？</div>
+            <div class="faq-a">这是设计行为。固定标签受到保护，批量关闭操作会跳过它们，防止误操作导致重要标签丢失。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">新建无痕窗口 / 在无痕窗口打开当前页面不生效？</div>
+            <div class="faq-a">需要在 chrome://extensions 页面找到 Hotkeys，点击「详情」，开启「在无痕模式下允许」。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">为什么切换到上一个活动标签有时不工作？</div>
+            <div class="faq-a">该功能依赖标签激活历史记录。由于 Chrome 服务工作线程的机制，在浏览器长时间闲置后历史可能被清除，重新操作标签即可恢复。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">扩展需要哪些权限？</div>
+            <div class="faq-a">Hotkeys 不需要任何额外权限。快捷键命令 API 在回调中自动提供标签信息，因此无需声明 tabs 权限。</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>Hotkeys Browser Extension</p>
+    <p>联系支持: <a href="mailto:daxingluo88@gmail.com">daxingluo88@gmail.com</a></p>
+</div>
+
+<!-- Google 翻译 -->
+<script>
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: "zh-CN",
+        autoDisplay: true,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, "google_translate_element");
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
