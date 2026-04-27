@@ -32,18 +32,25 @@
             margin-right: 8px;
         }
 
-        /* Google 翻译组件会在这里渲染 */
-        .translate-bar .goog-te-combo {
+        .lang-select {
             font-size: 13px;
-            padding: 4px 8px;
+            padding: 5px 10px;
             border-radius: 4px;
             border: 1px solid #233554;
             background: #16213e;
             color: #eaeaea;
+            cursor: pointer;
+            outline: none;
         }
 
-        /* 隐藏 Google 翻译顶部浮栏 */
-        .skiptranslate iframe { display: none !important; }
+        .lang-select:focus {
+            border-color: #e94560;
+        }
+
+        /* 隐藏 Google 翻译浮栏和原始组件 */
+        .skiptranslate iframe,
+        #google_translate_element { display: none !important; }
+        .skiptranslate.goog-te-banner-frame { display: none !important; }
         body { top: 0 !important; }
 
         /* 头部 */
@@ -256,7 +263,62 @@
 <!-- 翻译栏 -->
 <div class="translate-bar">
     <span class="lang-label">Language / 语言:</span>
-    <div id="google_translate_element"></div>
+    <select id="langSelect" class="lang-select">
+        <option value="zh-CN">中文（简体）</option>
+        <option value="zh-TW">中文（繁體）</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="pt-PT">Português (Portugal)</option>
+        <option value="it">Italiano</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="fil">Filipino</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+        <option value="tr">Türkçe</option>
+        <option value="sv">Svenska</option>
+        <option value="no">Norsk</option>
+        <option value="da">Dansk</option>
+        <option value="fi">Suomi</option>
+        <option value="el">Ελληνικά</option>
+        <option value="cs">Čeština</option>
+        <option value="sk">Slovenčina</option>
+        <option value="hu">Magyar</option>
+        <option value="ro">Română</option>
+        <option value="bg">Български</option>
+        <option value="uk">Українська</option>
+        <option value="he">עברית</option>
+        <option value="fa">فارسی</option>
+        <option value="ur">اردو</option>
+        <option value="bn">বাংলা</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="mr">मराठी</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ml">മലയാളം</option>
+        <option value="ca">Català</option>
+        <option value="hr">Hrvatski</option>
+        <option value="sr">Српски</option>
+        <option value="sl">Slovenščina</option>
+        <option value="et">Eesti</option>
+        <option value="lv">Latviešu</option>
+        <option value="lt">Lietuvių</option>
+        <option value="af">Afrikaans</option>
+        <option value="sw">Kiswahili</option>
+        <option value="am">አማርኛ</option>
+        <option value="uk">Українська</option>
+    </select>
 </div>
 
 <!-- 头部 -->
@@ -412,15 +474,25 @@
     <p>联系支持: <a href="mailto:daxingluo88@gmail.com">daxingluo88@gmail.com</a></p>
 </div>
 
-<!-- Google 翻译 -->
+<!-- Google 翻译（隐藏的原生组件 + 自定义下拉框联动） -->
+<div id="google_translate_element" style="display:none !important;"></div>
 <script>
 function googleTranslateElementInit() {
     new google.translate.TranslateElement({
         pageLanguage: "zh-CN",
-        autoDisplay: true,
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        autoDisplay: false
     }, "google_translate_element");
 }
+
+/* 自定义下拉框切换语言 */
+document.getElementById("langSelect").addEventListener("change", function() {
+    var lang = this.value;
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event("change"));
+    }
+});
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
